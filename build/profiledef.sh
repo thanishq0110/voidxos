@@ -4,9 +4,9 @@
 iso_name="voidxos"
 iso_label="VOIDXOS_$(date +%Y%m)"
 iso_publisher="VoidX OS <https://voidxos.com>"
-iso_application="VoidX OS Live/Install Media"
+iso_application="VoidX OS"
 iso_version="$(date +%Y.%m.%d)"
-install_dir="arch"
+install_dir="voidx"
 buildmodes=('iso')
 bootmodes=(
     'bios.syslinux'

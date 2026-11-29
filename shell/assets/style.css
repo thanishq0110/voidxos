@@ -1,0 +1,74 @@
+/* ============================================================
+   VoidX Shell — Global Stylesheet
+   Dark minimal design
+   ============================================================ */
+
+* {
+    all: unset;
+    box-sizing: border-box;
+    font-family: "Inter", "Liberation Sans", sans-serif;
+}
+
+/* ---- Top Bar ---- */
+.topbar {
+    background-color: rgba(10, 10, 15, 0.92);
+    padding: 0 16px;
+    min-height: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.topbar-brand {
+    color: #e8e8ed;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 8px;
+    letter-spacing: 0.5px;
+}
+
+.topbar-clock {
+    color: rgba(232, 232, 237, 0.85);
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.07);
+}
+
+.topbar-tray {
+    padding: 0 4px;
+}
+
+.topbar-icon {
+    color: rgba(232, 232, 237, 0.75);
+    font-size: 13px;
+    padding: 0 4px;
+}
+
+/* ---- Dock ---- */
+.dock {
+    background-color: rgba(18, 18, 26, 0.88);
+    border-radius: 16px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+}
+
+.dock-btn {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 48px;
+    min-height: 48px;
+    transition: background 150ms ease;
+}
+
+.dock-btn:hover {
+    background-color: rgba(255,255,255,0.09);
+}
+
+.dock-btn:active {
+    background-color: rgba(255,255,255,0.14);
+}
+
+.dock-icon {
+    font-size: 22px;
+}

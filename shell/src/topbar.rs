@@ -1,85 +1,84 @@
 // ============================================================
 // VoidX Shell — Top Bar
-// Renders: ✦ VoidX  |  Date Time  |  WiFi Battery Power
 // ============================================================
 
+use gtk4::prelude::*;
+use gtk4::{Application, ApplicationWindow, Box, Label, Orientation, Align};
+use gtk4_layer_shell::{Layer, Edge, LayerShell};
+use chrono::Local;
 use crate::config::ShellConfig;
-use serde::{Deserialize, Serialize};
 
-/// Top bar component
-#[derive(Debug)]
-pub struct TopBar {
-    pub height: u32,
-    pub background_color: [f32; 4],
-    pub elements: TopBarElements,
+pub fn build(app: &Application, config: &ShellConfig) {
+    let window = ApplicationWindow::builder()
+        .application(app)
+        .default_width(1920)
+        .default_height(config.topbar_height as i32)
+        .build();
+
+    // Make it a Wayland layer surface (stays on top of all windows)
+    window.init_layer_shell();
+    window.set_layer(Layer::Top);
+    window.set_anchor(Edge::Top, true);
+    window.set_anchor(Edge::Left, true);
+    window.set_anchor(Edge::Right, true);
+    window.set_exclusive_zone(config.topbar_height as i32);
+
+    // ---- Layout ----
+    let bar = Box::new(Orientation::Horizontal, 0);
+    bar.add_css_class("topbar");
+
+    // LEFT: VoidX branding
+    let brand = Label::new(Some("✦ VoidX"));
+    brand.add_css_class("topbar-brand");
+    brand.set_halign(Align::Start);
+    bar.append(&brand);
+
+    // CENTER: Date + Time pill
+    let spacer_left = Box::new(Orientation::Horizontal, 0);
+    spacer_left.set_hexpand(true);
+    bar.append(&spacer_left);
+
+    let clock_label = Label::new(None);
+    clock_label.add_css_class("topbar-clock");
+    update_clock(&clock_label);
+    bar.append(&clock_label);
+
+    // Auto-update clock every second
+    let clock_clone = clock_label.clone();
+    glib::timeout_add_seconds_local(1, move || {
+        update_clock(&clock_clone);
+        glib::ControlFlow::Continue
+    });
+
+    // RIGHT: system tray (WiFi, Battery, Power)
+    let spacer_right = Box::new(Orientation::Horizontal, 0);
+    spacer_right.set_hexpand(true);
+    bar.append(&spacer_right);
+
+    let tray = Box::new(Orientation::Horizontal, 8);
+    tray.add_css_class("topbar-tray");
+    tray.set_halign(Align::End);
+
+    let wifi = Label::new(Some(""));
+    wifi.add_css_class("topbar-icon");
+    tray.append(&wifi);
+
+    let battery = Label::new(Some("🔋"));
+    battery.add_css_class("topbar-icon");
+    tray.append(&battery);
+
+    let power = Label::new(Some("⏻"));
+    power.add_css_class("topbar-icon");
+    tray.append(&power);
+
+    bar.append(&tray);
+
+    window.set_child(Some(&bar));
+    window.present();
 }
 
-/// What's displayed in the top bar
-#[derive(Debug)]
-pub struct TopBarElements {
-    // Left
-    pub brand_name: String,
-
-    // Center
-    pub show_clock: bool,
-    pub clock_format: ClockFormat,
-
-    // Right
-    pub show_wifi: bool,
-    pub show_battery: bool,
-    pub show_power: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub enum ClockFormat {
-    TwelveHour,  // 02:26 AM
-    TwentyFourHour, // 14:26
-}
-
-impl TopBar {
-    pub fn new(config: &ShellConfig) -> Self {
-        Self {
-            height: config.topbar_height,
-            background_color: hex_to_rgba(&config.topbar_bg_color),
-            elements: TopBarElements {
-                brand_name: "VoidX".to_string(),
-                show_clock: true,
-                clock_format: ClockFormat::TwelveHour,
-                show_wifi: true,
-                show_battery: true,
-                show_power: true,
-            },
-        }
-    }
-
-    /// Get formatted time string
-    pub fn get_time_string(&self) -> String {
-        use std::time::SystemTime;
-        let now = SystemTime::now();
-        // Simplified — in production use chrono crate
-        format!("Sat, Nov 29  02:26 AM")
-    }
-
-    /// Render the top bar (called by compositor each frame)
-    pub fn render(&self) {
-        // TODO: Actual GPU rendering via Smithay renderer
-        // Layout:
-        //   LEFT:   ✦ VoidX
-        //   CENTER: Date/Time pill (rounded rect with subtle bg)
-        //   RIGHT:  WiFi icon | Battery % | Power icon
-    }
-}
-
-/// Convert hex color string to RGBA float array
-fn hex_to_rgba(hex: &str) -> [f32; 4] {
-    let hex = hex.trim_start_matches('#');
-    let r = u8::from_str_radix(&hex[0..2], 16).unwrap_or(0) as f32 / 255.0;
-    let g = u8::from_str_radix(&hex[2..4], 16).unwrap_or(0) as f32 / 255.0;
-    let b = u8::from_str_radix(&hex[4..6], 16).unwrap_or(0) as f32 / 255.0;
-    let a = if hex.len() == 8 {
-        u8::from_str_radix(&hex[6..8], 16).unwrap_or(255) as f32 / 255.0
-    } else {
-        0.85 // Default slight transparency
-    };
-    [r, g, b, a]
+fn update_clock(label: &Label) {
+    let now = Local::now();
+    let time_str = now.format("%a, %b %d  %I:%M %p").to_string();
+    label.set_label(&time_str);
 }

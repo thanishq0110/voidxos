@@ -9,7 +9,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 OUT_DIR="${1:-$PROJECT_DIR/out}"
-WORK_DIR="$PROJECT_DIR/work"
+WORK_DIR="/tmp/voidx-work"
 PROFILE_DIR="$WORK_DIR/profile"
 ISO_NAME="voidxos"
 ISO_VERSION="$(date +%Y.%m.%d)"
@@ -45,6 +45,11 @@ cp "$SCRIPT_DIR/pacman.conf" "$PROFILE_DIR/pacman.conf"
 # Merge releng's required live-boot packages with VoidX packages
 cat "$PROJECT_DIR/config/packages.x86_64" >> "$PROFILE_DIR/packages.x86_64"
 
+# ---- Inject VoidX branding ----
+log "Injecting VoidX branding..."
+source "$SCRIPT_DIR/inject-branding.sh"
+inject_branding "$PROFILE_DIR"
+
 # ---- Copy VoidX system configs ----
 log "Injecting VoidX system configuration..."
 AIROOTFS="$PROFILE_DIR/airootfs"
@@ -63,7 +68,10 @@ if [[ -f "$SHELL_BIN" ]]; then
     chmod +x "$AIROOTFS/usr/bin/voidx-shell"
     ok "Shell binary included"
 else
-    log "Shell not built yet — skipping (run 'make shell' first)"
+    log "Shell not built yet — using stub shell..."
+    mkdir -p "$AIROOTFS/usr/bin"
+    cp "$SCRIPT_DIR/voidx-shell-stub.sh" "$AIROOTFS/usr/bin/voidx-shell"
+    chmod +x "$AIROOTFS/usr/bin/voidx-shell"
 fi
 
 # ---- Copy installer ----
