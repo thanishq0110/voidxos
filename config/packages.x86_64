@@ -1,0 +1,98 @@
+# VoidX OS — Package List
+# =======================
+# These packages are included in the live ISO and base install.
+
+# ---- Kernel & Base ----
+base
+base-devel
+linux
+linux-headers
+linux-firmware
+mkinitcpio
+
+# ---- Boot ----
+grub
+efibootmgr
+os-prober
+
+# ---- Filesystem ----
+btrfs-progs
+dosfstools
+e2fsprogs
+ntfs-3g
+exfatprogs
+
+# ---- Networking ----
+networkmanager
+iwd
+bluez
+bluez-utils
+
+# ---- Audio ----
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+
+# ---- Graphics / GPU ----
+mesa
+vulkan-icd-loader
+vulkan-radeon
+vulkan-intel
+xf86-video-amdgpu
+xf86-video-intel
+nvidia-open
+nvidia-utils
+
+# ---- Wayland ----
+wayland
+wayland-protocols
+xorg-xwayland
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+
+# ---- Fonts ----
+inter-font
+ttf-jetbrains-mono
+ttf-liberation
+noto-fonts
+noto-fonts-emoji
+
+# ---- Core Utilities ----
+git
+curl
+wget
+vim
+nano
+htop
+fastfetch
+unzip
+p7zip
+man-db
+bash-completion
+
+# ---- Rust Toolchain (for building shell) ----
+rust
+
+# ---- Compatibility: Wine (Windows apps) ----
+wine
+wine-mono
+wine-gecko
+winetricks
+lib32-vulkan-icd-loader
+lib32-mesa
+
+# ---- Compatibility: Android (Waydroid) ----
+# waydroid (from AUR — installed via postinstall)
+lxc
+dnsmasq
+
+# ---- Flatpak (universal packages) ----
+flatpak
+xdg-utils
+
+# ---- VoidX Installer deps ----
+dialog
+parted
+arch-install-scripts

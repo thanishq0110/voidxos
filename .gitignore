@@ -1,0 +1,17 @@
+# Build outputs
+out/
+work/
+*.iso
+
+# Rust build artifacts
+shell/target/
+Cargo.lock
+
+# Logs
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

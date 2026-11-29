@@ -1,0 +1,48 @@
+name: Build VoidX OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'build/**'
+      - 'config/**'
+      - 'installer/**'
+      - 'shell/**'
+      - '.github/workflows/build-iso.yml'
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize pacman and install dependencies
+        run: |
+          pacman-key --init
+          pacman-key --populate archlinux
+          pacman -Syu --noconfirm archiso base-devel rust cargo wayland wayland-protocols git sudo
+
+      - name: Build VoidX Shell
+        run: |
+          cd shell
+          cargo build --release || echo "Shell build skipped/failed — continuing ISO build"
+
+      - name: Build VoidX ISO
+        run: |
+          sed -i 's/\r$//' build/*.sh installer/*.sh compat/*/*.sh
+          mkdir -p out
+          bash build/build-iso.sh out
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voidxos
+          path: out/voidxos.iso
+          retention-days: 7
+

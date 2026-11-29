@@ -1,0 +1,39 @@
+[package]
+name = "voidx-shell"
+version = "0.1.0"
+edition = "2021"
+description = "VoidX OS Desktop Shell — Wayland compositor and UI"
+license = "LicenseRef-Proprietary"
+
+[dependencies]
+# Wayland compositor framework
+smithay = { version = "0.3", features = ["desktop", "wayland_frontend", "backend_drm", "backend_libinput", "backend_udev", "renderer_glow"] }
+
+# Window management
+smithay-client-toolkit = "0.19"
+
+# Configuration
+toml = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Image loading (wallpapers, icons)
+image = "0.25"
+
+# D-Bus (system notifications, services)
+zbus = "4"
+
+# File watching (config hot-reload)
+notify = "7"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

@@ -1,0 +1,63 @@
+# VoidX Shell — Default Theme
+# ============================
+
+[theme]
+name = "dark"
+variant = "default"
+
+[colors]
+# Base colors
+background = "#0a0a0f"
+surface = "#12121a"
+surface_hover = "#1a1a24"
+surface_active = "#222230"
+
+# Text
+text_primary = "#e8e8ed"
+text_secondary = "#8888a0"
+text_disabled = "#44445a"
+
+# Accent
+accent = "#6c7bff"
+accent_hover = "#8490ff"
+accent_text = "#ffffff"
+
+# System
+success = "#4ade80"
+warning = "#fbbf24"
+error = "#f87171"
+info = "#60a5fa"
+
+# Topbar
+topbar_bg = "#0a0a0fdd"
+topbar_text = "#e8e8ed"
+topbar_clock_pill_bg = "#1a1a24cc"
+
+# Dock
+dock_bg = "#12121acc"
+dock_icon_hover_bg = "#ffffff15"
+dock_running_indicator = "#6c7bff"
+
+# Windows
+window_title_bg = "#12121a"
+window_border = "#222230"
+window_shadow_color = "#000000aa"
+
+[fonts]
+ui = "Inter"
+mono = "JetBrains Mono"
+clock = "Inter"
+ui_size = 13
+clock_size = 13
+
+[effects]
+blur_radius = 20
+corner_radius = 10
+shadow_offset_y = 4
+shadow_blur = 12
+animation_duration_ms = 200
+animation_easing = "ease-out"
+
+[wallpaper]
+path = "/usr/share/voidx/branding/wallpapers/default.png"
+mode = "fill"
